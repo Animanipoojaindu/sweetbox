@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(24, 33%, 97%);
+  --foreground: hsl(20, 14%, 10%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14%, 10%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14%, 10%);
+  --primary: hsl(38, 92%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(258, 90%, 66%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(36, 33%, 94%);
+  --muted-foreground: hsl(25, 10%, 45%);
+  --accent: hsl(346, 77%, 60%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(36, 33%, 88%);
+  --input: hsl(36, 33%, 88%);
+  --ring: hsl(38, 92%, 50%);
+  --chart-1: hsl(38, 92%, 50%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 79%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(36, 33%, 94%);
+  --sidebar-foreground: hsl(20, 14%, 10%);
+  --sidebar-primary: hsl(38, 92%, 50%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(36, 33%, 94%);
+  --sidebar-accent-foreground: hsl(38, 92%, 50%);
+  --sidebar-border: hsl(36, 33%, 88%);
+  --sidebar-ring: hsl(38, 92%, 50%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(38, 92%, 50%, 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(38, 92%, 50%, 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(38, 92%, 50%, 0.00), 0px 1px 2px -1px hsl(38, 92%, 50%, 0.00);
+  --shadow: 0px 2px 0px 0px hsl(38, 92%, 50%, 0.00), 0px 1px 2px -1px hsl(38, 92%, 50%, 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(38, 92%, 50%, 0.00), 0px 2px 4px -1px hsl(38, 92%, 50%, 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(38, 92%, 50%, 0.00), 0px 4px 6px -1px hsl(38, 92%, 50%, 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(38, 92%, 50%, 0.00), 0px 8px 10px -1px hsl(38, 92%, 50%, 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(38, 92%, 50%, 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(20, 14%, 4%);
+  --foreground: hsl(24, 33%, 95%);
+  --card: hsl(20, 14%, 10%);
+  --card-foreground: hsl(24, 33%, 95%);
+  --popover: hsl(20, 14%, 4%);
+  --popover-foreground: hsl(24, 33%, 95%);
+  --primary: hsl(38, 92%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(258, 90%, 66%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(20, 14%, 15%);
+  --muted-foreground: hsl(25, 10%, 65%);
+  --accent: hsl(346, 77%, 60%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(20, 14%, 20%);
+  --input: hsl(20, 14%, 20%);
+  --ring: hsl(38, 92%, 50%);
+  --sidebar: hsl(20, 14%, 10%);
+  --sidebar-foreground: hsl(24, 33%, 95%);
+  --sidebar-primary: hsl(38, 92%, 50%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(20, 14%, 15%);
+  --sidebar-accent-foreground: hsl(38, 92%, 50%);
+  --sidebar-border: hsl(20, 14%, 20%);
+  --sidebar-ring: hsl(38, 92%, 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    transition: all 0.2s ease;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(38, 92%, 50%, 0.8);
+}
+
+/* Card hover effects */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* AI recommendation badge animation */
+@keyframes shimmer {
+  0% { background-position: -100% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.ai-badge {
+  background: linear-gradient(90deg, hsl(258, 90%, 66%), hsl(280, 90%, 70%), hsl(258, 90%, 66%));
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Sweet selection active state */
+.sweet-item.selected {
+  border-color: hsl(38, 92%, 50%);
+  background: hsl(38, 92%, 98%);
+}
+
+/* Capacity meter animation */
+@keyframes pulse-warning {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.capacity-warning {
+  animation: pulse-warning 1.5s ease-in-out infinite;
+}
+
+/* Loading skeleton */
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, hsl(36, 33%, 94%) 25%, hsl(36, 33%, 88%) 50%, hsl(36, 33%, 94%) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
